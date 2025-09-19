@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, 
+*::before, 
+*::after{
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*{
+  @apply tracking-tight;
+}
+
+body{
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+input,
+select,
+textarea{
+  @apply font-poppins outline-none;
+}
+
+select{
+  background: url(../../public/icons/arrow-down-linear.svg) no-repeat;
+  background-size: 12px;
+  background-position: right center;
+  background-origin: content-box;
+}
+
+.progress {
+  width: 24px;
+  height: 48px;
+  animation: progress-sze6ck 2s infinite backwards;
+  background: linear-gradient(0deg, #141414, #141414 50%, transparent 50%, transparent);
+  background-size: 100% 200%;
+  background-repeat: no-repeat;
+  border: 4.8px solid #dbdcef;
+  border-radius: 12px;
+}
+
+@keyframes progress-sze6ck {
+  0% {
+     background-position: 0 0;
+     transform: rotate(0deg);
+  }
+
+  25% {
+     background-position: 0 100%;
+     transform: rotate(0deg);
+  }
+
+  50% {
+     background-position: 0 100%;
+     transform: rotate(180deg);
+  }
+
+  75% {
+     background-position: 0 200%;
+     transform: rotate(180deg);
+  }
+
+  100% {
+     background-position: 0 200%;
+     transform: rotate(360deg);
+  }
+}
+
+.loader{
+  @apply fixed inset-0 flex flex-col items-center justify-center gap-1 bg-light-gray z-[100] opacity-0 invisible;
+}
+
+.loader.show{
+  @apply opacity-100 visible transition-all;
+}
+
+.toast{
+  @apply fixed top-[2.5rem] left-1/2 -translate-x-1/2 w-max z-30 rounded-md overflow-hidden shadow-lg invisible opacity-0 ease-linear duration-200;
+}
+
+.toast.success{
+  @apply bg-emerald-500 shadow-emerald-900/30 top-[5rem] visible opacity-100;
+}
+
+.toast.error{
+  @apply bg-red-500 shadow-red-900/30 top-[5rem] visible opacity-100;
+}
+
+.toast-icon,
+.toast-message{
+  @apply translate-y-[180%] opacity-0 transition-all;
+}
+
+.toast-icon{
+  @apply text-white;
+}
+
+.toast.success .toast-icon,
+.toast.error .toast-icon,
+.toast.success .toast-message,
+.toast.error .toast-message{
+  @apply translate-y-0 opacity-100;
+}
+
+.toast-close{
+  @apply translate-x-full opacity-0 transition-all;
+}
+
+.toast.success .toast-close,
+.toast.error .toast-close{
+  @apply translate-x-0 opacity-100;
+}
+
+.custom-scroll::-webkit-scrollbar{
+  @apply w-[5px];
+}
+
+.custom-scroll::-webkit-scrollbar-thumb{
+  @apply w-[5px] rounded-lg bg-transparent;
+}
+
+.custom-scroll:hover::-webkit-scrollbar-thumb{
+  @apply bg-gray-100;
+}
+
+.padding-x{
+  @apply px-8 md:px-24 lg:px-40;
+}
+
+.header{
+  @apply fixed top-0 inset-x-0 z-[5] py-5 md:py-4 padding-x transition-all duration-200;
+}
+
+.header.sticky{
+  @apply bg-light-gray;
+}
+
+.nav__link{
+  @apply relative text-xs font-semibold uppercase py-2 before:opacity-0 before:transition-all before:duration-300;
+}
+
+.nav__link.active{
+  @apply before:absolute before:top-full before:left-1/2 before:-translate-x-1/2 before:w-1/2 before:h-1 before:rounded-md before:bg-primary before:opacity-100;
+}
+
+.nav__menu{
+  @apply fixed md:static top-0 inset-x-0 bg-light-gray md:bg-transparent flex flex-col md:flex-row items-center gap-8 py-8 md:py-0 px-2 md:px-0 opacity-0 md:opacity-100 invisible md:visible;
+}
+
+.navigation__link{
+  @apply relative flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-[11px] text-black/60 hover:text-black font-medium py-2 sm:py-3 transition-all duration-200;
+}
+
+.navigation__link.active{
+  @apply before:absolute before:top-[94%] before:left-1/2 before:-translate-x-1/2 before:w-full before:h-[5px] sm:before:h-[3px] before:rounded-md before:bg-primary before:opacity-100 text-black;
+}
+
+th{
+  @apply text-[10px] text-black font-semibold uppercase py-3 px-4 border-b border-b-gray-300/40
+}
+
+td{
+  @apply text-[10px] text-black/60 font-semibold py-3 px-4 border-b border-b-gray-300/40
+}
+
+.order-status,
+.account-status{
+  @apply normal-case py-[2px] px-[6px] rounded-sm;
+}
+
+.order-pending{
+  @apply text-orange-600 bg-orange-100;
+}
+
+.order-confirmed{
+  @apply text-blue-600 bg-blue-100;
+}
+
+.order-ongoing{
+  @apply text-violet-600 bg-violet-100;
+}
+
+.order-completed,
+.account-active{
+  @apply text-emerald-600 bg-emerald-100;
+}
+
+.order-cancelled,
+.order-declined{
+  @apply text-rose-600 bg-rose-100;
+}
+
+.account-block{
+  @apply text-rose-600 bg-rose-100;
+}
+
+.filter-box{
+  @apply flex-1 md:flex-initial text-[10px] text-center font-semibold text-black/70 h-10 px-3 bg-white hover:bg-gray-200 rounded-[5px] leading-10 transition-all duration-200 ease-in;
+}
+
+.filter-box.active{
+  @apply bg-primary text-white;
+}
+
+.notif{
+  @apply flex items-center gap-2 py-3 px-6 hover:bg-gray-50 transition-all;
+}
+
+.notif.unread{
+  @apply bg-gray-100;
+}
+
+.message-card{
+  @apply bg-white rounded-md py-4;
+}
+
+.message-card.unread{
+  @apply bg-gray-200;
+}
